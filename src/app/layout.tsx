@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-
+import StyledComponentsRegistry from '@/lib/registry'
 
 export const metadata: Metadata = {
   title: 'E-Commerce App',
@@ -12,8 +12,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR">
-      <body>{children}</body>
+    <html lang="en">
+      <body>
+        <StyledComponentsRegistry>
+          {children}
+        </StyledComponentsRegistry>
+      </body>
     </html>
   )
 }
