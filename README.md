@@ -1,20 +1,35 @@
+# E-Commerce App
 
+A modern e-commerce platform built with Next.js 15, React 19, and styled-components.
 
+**Live URL:** [https://ecommerceapp-pink.vercel.app/home](https://ecommerceapp-pink.vercel.app/home)
 
+## Tech Stack
 
-<img width="582" height="601" alt="image" src="https://github.com/user-attachments/assets/7d2f97e2-dfe0-4715-8da4-07bf1a6a6497" />
+- **Framework:** Next.js 15 (App Router)
+- **UI Library:** React 19
+- **Styling:** styled-components v6
+- **Database:** PostgreSQL (Prisma ORM)
+- **Authentication:** JWT with bcrypt
+- **Icons:** lucide-react
 
+## Getting Started
 
-<img width="582" height="601" alt="image" src="https://github.com/user-attachments/assets/8b5220e7-2d36-462f-a738-981afb6cd557" />
+```bash
+npm run dev
+```
 
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-<img width="582" height="601" alt="image" src="https://github.com/user-attachments/assets/04a46158-d71a-4f4c-8752-d967b5805221" />
+## Scripts
 
-
-<img width="582" height="601" alt="image" src="https://github.com/user-attachments/assets/811a31f4-4d88-495b-b613-f4178f114cf5" />
-
-<img width="582" height="601" alt="image" src="https://github.com/user-attachments/assets/8215619e-e237-4025-83b9-d65406f0a9b6" />
-
-
-
-
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run db:generate` | Generate Prisma client |
+| `npm run db:migrate` | Run database migrations |
+| `npm run db:push` | Push schema to database |
+| `npm run db:studio` | Open Prisma Studio |
+| `npm run db:seed` | Seed the database |
