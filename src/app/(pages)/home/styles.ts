@@ -1,371 +1,669 @@
 import styled, { keyframes } from 'styled-components'
 
+const bob = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+`
+
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 `
 
-const float = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-`
-
 export const Page = styled.div`
   width: 100%;
-  overflow-x: hidden;
-  background: #0a0a0f;
-`
-
-export const Header = styled.header`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 48px;
-  background: rgba(10, 10, 15, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+  background:
+    radial-gradient(1100px 540px at 8% -6%, rgba(124, 58, 237, 0.3), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(250, 204, 21, 0.4), transparent 55%),
+    #FF7A1A;
 
   @media (max-width: 768px) {
-    padding: 12px 20px;
+    padding: 16px 8px 32px;
+  }
+`
+
+export const Browser = styled.div`
+  max-width: 1240px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: 28px;
+  box-shadow: 0 18px 50px -20px rgba(76, 29, 149, 0.28);
+  overflow: hidden;
+  border: 1px solid #ECE9F4;
+
+  @media (max-width: 768px) {
+    border-radius: 16px;
+  }
+`
+
+export const Nav = styled.nav`
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 36px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(236, 233, 244, 0.9);
+
+  @media (max-width: 768px) {
+    padding: 12px 16px;
+    gap: 8px;
   }
 `
 
 export const Logo = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
-  cursor: pointer;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+
+  @media (max-width: 400px) {
+    font-size: 17px;
+    gap: 8px;
+  }
 `
 
-export const LogoIcon = styled.span`
-  font-size: 24px;
-  color: #f59e0b;
+export const LogoMark = styled.span`
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7C3AED, #FB7185);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 8px 18px -6px rgba(124, 58, 237, 0.6);
 `
 
 export const LogoText = styled.span`
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #e2e8f0, #f59e0b);
+  background: linear-gradient(120deg, #7C3AED, #E11D6B);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 `
 
-export const Nav = styled.nav`
+export const Menu = styled.div`
+  display: flex;
+  gap: 6px;
+  margin-left: 8px;
+
+  @media (max-width: 980px) {
+    display: none;
+  }
+`
+
+export const MenuToggle = styled.button`
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #5B5670;
+  flex-direction: column;
+  gap: 5px;
+
+  @media (max-width: 980px) {
+    display: flex;
+  }
+`
+
+export const MenuToggleLine = styled.span<{ $open?: boolean; $index?: number }>`
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: #5B5670;
+  border-radius: 2px;
+  transition: 0.25s;
+
+  ${({ $open, $index }) =>
+    $open && $index === 0
+      ? 'transform: rotate(45deg) translate(5px, 5px);'
+      : $open && $index === 1
+      ? 'opacity: 0;'
+      : $open && $index === 2
+      ? 'transform: rotate(-45deg) translate(5px, -5px);'
+      : ''}
+`
+
+export const MobileMenu = styled.div<{ $open: boolean }>`
+  display: ${({ $open }) => ($open ? 'flex' : 'none')};
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 24px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #ECE9F4;
+
+  @media (min-width: 981px) {
+    display: none;
+  }
+`
+
+export const MenuLink = styled.a<{ $active?: boolean }>`
+  font-size: 15px;
+  font-weight: 600;
+  color: ${({ $active }) => ($active ? '#7C3AED' : '#5B5670')};
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 12px;
+  transition: 0.18s;
+  background: ${({ $active }) => ($active ? 'rgba(124,58,237,0.1)' : 'transparent')};
+
+  &:hover {
+    color: #7C3AED;
+    background: rgba(124, 58, 237, 0.07);
+  }
+`
+
+export const NavRight = styled.div`
+  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 14px;
 
-  a {
-    font-size: 14px;
-    font-weight: 500;
-    color: #94a3b8;
-    text-decoration: none;
-    transition: color 0.2s;
+  @media (max-width: 768px) {
+    gap: 8px;
+  }
+`
 
-    &:hover {
-      color: #ffffff;
-    }
+export const SearchBar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #F4F1FB;
+  border: 1px solid #ECE9F4;
+  border-radius: 999px;
+  padding: 10px 16px;
+  width: 230px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+`
+
+export const SearchInput = styled.input`
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #16121F;
+  width: 100%;
+
+  &::placeholder {
+    color: #8E89A3;
+  }
+`
+
+export const GhostBtn = styled.button`
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #7C3AED;
+  background: rgba(124, 58, 237, 0.1);
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: 0.18s;
+
+  &:hover {
+    background: rgba(124, 58, 237, 0.18);
   }
 
   @media (max-width: 768px) {
-    gap: 16px;
+    display: none;
   }
 `
 
-export const NavCta = styled.a`
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff !important;
-  font-weight: 600;
-  transition: transform 0.2s, box-shadow 0.2s !important;
+export const CartBtn = styled.div`
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0D9488, #14B8A6);
+  box-shadow: 0 10px 22px -8px rgba(13, 148, 136, 0.7);
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+  @media (max-width: 400px) {
+    width: 40px;
+    height: 40px;
   }
+`
+
+export const CartCount = styled.span`
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #FACC15;
+  color: #7A4F00;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
 `
 
 export const Hero = styled.section`
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 30%, #1a1a2e 60%, #0a0a0f 100%);
   overflow: hidden;
+  margin: 24px;
+  border-radius: 28px;
+  background: linear-gradient(125deg, #7C3AED 0%, #9333EA 38%, #E11D6B 100%);
+  padding: 64px 56px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
 
   &::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 70% 50%, rgba(217, 119, 6, 0.06) 0%, transparent 50%);
-    pointer-events: none;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.55), transparent 65%);
+    top: -160px;
+    right: -80px;
+    filter: blur(8px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.5), transparent 65%);
+    bottom: -150px;
+    left: 18%;
+  }
+
+  @media (max-width: 980px) {
+    grid-template-columns: 1fr;
+    text-align: center;
+    margin: 16px;
+    padding: 40px 24px;
   }
 `
 
-export const HeroContent = styled.div`
+export const HeroCopy = styled.div`
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-width: 800px;
-  padding: 120px 24px 80px;
-  animation: ${fadeIn} 0.8s ease-out;
+  color: #fff;
 `
 
-export const Badge = styled.span`
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: 9999px;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
+export const Pill = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  padding: 8px 16px;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 22px;
+`
+
+export const PillDot = styled.span`
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FACC15;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.3);
 `
 
 export const HeroTitle = styled.h1`
-  font-size: 64px;
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -2px;
-  color: #ffffff;
-  margin-bottom: 20px;
+  font-size: 58px;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
 
   @media (max-width: 768px) {
     font-size: 36px;
-    letter-spacing: -1px;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 28px;
   }
 `
 
-export const GradientText = styled.span`
-  background: linear-gradient(135deg, #f59e0b, #eab308, #f97316);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+export const HeroHighlight = styled.span`
+  color: #FACC15;
 `
 
-export const HeroSubtitle = styled.p`
+export const HeroSub = styled.p`
   font-size: 18px;
   line-height: 1.6;
-  color: #94a3b8;
-  max-width: 600px;
-  margin: 0 auto 32px;
+  max-width: 430px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  margin-bottom: 32px;
 
-  @media (max-width: 768px) {
-    font-size: 16px;
+  @media (max-width: 980px) {
+    max-width: 100%;
   }
 `
 
-export const HeroButtons = styled.div`
+export const HeroCta = styled.div`
   display: flex;
+  align-items: center;
   gap: 16px;
-  justify-content: center;
   flex-wrap: wrap;
 
-  @media (max-width: 480px) {
-    flex-direction: column;
-    align-items: center;
+  @media (max-width: 980px) {
+    justify-content: center;
   }
 `
 
-export const PrimaryBtn = styled.a`
-  display: inline-block;
-  padding: 14px 32px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+export const CtaPrimary = styled.button`
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #5B21B6;
+  background: #FACC15;
+  border: 0;
+  border-radius: 999px;
+  padding: 17px 34px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 16px 34px -12px rgba(250, 204, 21, 0.8);
+  transition: 0.2s;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+    box-shadow: 0 22px 40px -12px rgba(250, 204, 21, 0.9);
   }
 `
 
-export const SecondaryBtn = styled.a`
-  display: inline-block;
-  padding: 14px 32px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  text-decoration: none;
-  transition: background 0.2s, border-color 0.2s;
+export const CtaSecondary = styled.button`
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 16px 28px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: 0.2s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.24);
   }
 `
 
-export const ScrollIndicator = styled.div`
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
+export const HeroStats = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: #64748b;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  opacity: 0.6;
+  gap: 32px;
+  margin-top: 36px;
+
+  @media (max-width: 980px) {
+    justify-content: center;
+  }
+
+  @media (max-width: 400px) {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 `
 
-export const ScrollArrow = styled.div`
-  width: 20px;
-  height: 20px;
-  border-right: 2px solid #64748b;
-  border-bottom: 2px solid #64748b;
-  animation: ${float} 2s ease-in-out infinite;
+export const StatItem = styled.div``
+
+export const StatNumber = styled.b`
+  font-size: 26px;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
 `
 
-export const SectionHeader = styled.div`
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 64px;
-`
-
-export const SectionBadge = styled.span`
-  display: inline-block;
-  padding: 4px 14px;
-  border-radius: 9999px;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  font-size: 12px;
+export const StatLabel = styled.span`
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
   font-weight: 600;
-  letter-spacing: 0.5px;
+`
+
+export const HeroVisual = styled.div`
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+
+  @media (max-width: 980px) {
+    display: none;
+  }
+`
+
+export const FloatCard = styled.div`
+  position: relative;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 30px 70px -24px rgba(225, 29, 107, 0.45);
+  animation: ${bob} 5s ease-in-out infinite;
+`
+
+export const FloatTag = styled.span`
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #fff;
+  color: #E11D6B;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+`
+
+export const FloatImage = styled.div`
+  height: 210px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #FDE68A, #FB7185 55%, #7C3AED);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+`
+
+export const FloatMeta = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 16px;
+`
+
+export const FloatName = styled.h4`
+  font-weight: 700;
+  font-size: 17px;
+`
+
+export const FloatStars = styled.div`
+  display: flex;
+  gap: 2px;
+  color: #CA8A04;
+  margin-top: 5px;
+`
+
+export const FloatPrice = styled.div`
+  font-weight: 800;
+  font-size: 22px;
+  color: #7C3AED;
+`
+
+export const FloatOldPrice = styled.s`
+  font-size: 13px;
+  color: #8E89A3;
+  font-weight: 600;
+  margin-right: 6px;
+`
+
+export const ChipFloat = styled.div<{ $top?: string; $left?: string; $right?: string; $bottom?: string; $delay?: string }>`
+  position: absolute;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 16px 34px -14px rgba(76, 29, 149, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 13.5px;
+  animation: ${bob} 5s ease-in-out infinite;
+  top: ${({ $top }) => $top || 'auto'};
+  left: ${({ $left }) => $left || 'auto'};
+  right: ${({ $right }) => $right || 'auto'};
+  bottom: ${({ $bottom }) => $bottom || 'auto'};
+  animation-delay: ${({ $delay }) => $delay || '0s'};
+`
+
+export const ChipIcon = styled.span<{ $gradient: string }>`
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: ${({ $gradient }) => $gradient};
+`
+
+export const Section = styled.section`
+  padding: 54px 36px;
+
+  @media (max-width: 768px) {
+    padding: 32px 20px;
+  }
+`
+
+export const SectionHead = styled.div`
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+`
+
+export const SectionHeadLeft = styled.div``
+
+export const Eyebrow = styled.div`
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  color: #E11D6B;
+  margin-bottom: 8px;
 `
 
 export const SectionTitle = styled.h2`
-  font-size: 40px;
+  font-size: 32px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  color: #ffffff;
-  margin-bottom: 16px;
+  letter-spacing: -0.02em;
 
   @media (max-width: 768px) {
-    font-size: 28px;
+    font-size: 24px;
   }
 `
 
-export const SectionDesc = styled.p`
-  font-size: 16px;
-  line-height: 1.6;
-  color: #94a3b8;
+export const SectionLink = styled.a`
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #7C3AED;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 `
 
-export const CategoriesSection = styled.section`
-  padding: 100px 48px 80px;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  @media (max-width: 768px) {
-    padding: 60px 20px;
-  }
-`
-
-export const CategoriesGrid = styled.div`
+export const CatsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
 
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 980px) {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   @media (max-width: 480px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 `
 
-export const CategoryCard = styled.a`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+export const CatCard = styled.div`
   text-align: center;
-  padding: 36px 24px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  text-decoration: none;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  background: #FFFFFF;
+  border: 1px solid #ECE9F4;
+  border-radius: 20px;
+  padding: 24px 12px;
+  cursor: pointer;
+  transition: 0.2s;
 
   &:hover {
-    transform: translateY(-4px);
-    border-color: rgba(245, 158, 11, 0.3);
-    box-shadow: 0 12px 40px rgba(245, 158, 11, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px -18px rgba(76, 29, 149, 0.35);
+    border-color: transparent;
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px 8px;
   }
 `
 
-export const CategoryIcon = styled.div`
-  width: 56px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
-  font-size: 24px;
-  margin-bottom: 16px;
+export const CatCircle = styled.div<{ $gradient: string }>`
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: ${({ $gradient }) => $gradient};
+
+  @media (max-width: 480px) {
+    width: 48px;
+    height: 48px;
+  }
 `
 
-export const CategoryName = styled.h3`
-  font-size: 16px;
+export const CatName = styled.span`
   font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 6px;
+  font-size: 14.5px;
+  display: block;
 `
 
-export const CategoryCount = styled.span`
-  font-size: 13px;
-  color: #64748b;
-`
-
-export const ProductsSection = styled.section`
-  padding: 80px 48px 100px;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  @media (max-width: 768px) {
-    padding: 60px 20px;
-  }
+export const CatCount = styled.small`
+  font-size: 12px;
+  color: #8E89A3;
+  font-weight: 600;
 `
 
 export const ProductsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 980px) {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -375,264 +673,328 @@ export const ProductsGrid = styled.div`
 `
 
 export const ProductCard = styled.div`
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #FFFFFF;
+  border: 1px solid #ECE9F4;
+  border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition: 0.22s;
+  display: flex;
+  flex-direction: column;
 
   &:hover {
-    transform: translateY(-4px);
-    border-color: rgba(245, 158, 11, 0.3);
-    box-shadow: 0 12px 40px rgba(245, 158, 11, 0.1);
+    transform: translateY(-7px);
+    box-shadow: 0 14px 34px -18px rgba(76, 29, 149, 0.35);
+    border-color: transparent;
   }
 `
 
-export const ProductImage = styled.div`
-  width: 100%;
-  height: 220px;
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
+export const ProductThumb = styled.div<{ $gradient: string }>`
+  position: relative;
+  height: 200px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: ${({ $gradient }) => $gradient};
+
+  @media (max-width: 480px) {
+    height: 160px;
+  }
+`
+
+export const ProductBadge = styled.span`
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.28);
+`
+
+export const WishlistBtn = styled.button`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  color: #E11D6B;
+  transition: 0.18s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+`
+
+export const ProductBody = styled.div`
+  padding: 18px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
 `
 
-export const ProductInfo = styled.div`
-  padding: 20px;
-`
-
-export const ProductCategoryTag = styled.span`
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+export const ProductCatTag = styled.span`
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  color: #8E89A3;
 `
 
 export const ProductName = styled.h3`
-  font-size: 16px;
   font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 8px;
+  font-size: 16.5px;
+  line-height: 1.25;
 `
 
-export const ProductRating = styled.div`
+export const ProductRatingRow = styled.div`
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 12px;
-  color: #f59e0b;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
+  color: #5B5670;
+  font-weight: 600;
 `
 
-export const ProductFooter = styled.div`
+export const ProductStars = styled.div`
+  display: flex;
+  gap: 1px;
+  color: #CA8A04;
+`
+
+export const RatingCount = styled.em`
+  color: #8E89A3;
+  font-style: normal;
+  font-weight: 600;
+`
+
+export const ProductFoot = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+  padding-top: 6px;
+
+  @media (max-width: 360px) {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
 `
 
-export const ProductPrice = styled.span`
-  font-size: 20px;
+export const ProductPrice = styled.div`
   font-weight: 800;
-  color: #f59e0b;
-  letter-spacing: -0.5px;
+  font-size: 21px;
+  color: #16121F;
 `
 
-export const AddToCartBtn = styled.button`
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff;
+export const ProductOldPrice = styled.s`
   font-size: 13px;
+  color: #8E89A3;
   font-weight: 600;
-  border: none;
+  margin-right: 6px;
+`
+
+export const AddBtn = styled.button`
+  border: 0;
+  border-radius: 13px;
+  padding: 11px 16px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #fff;
+  transition: 0.18s;
+  background: linear-gradient(135deg, #7C3AED, #FB7185);
 
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    filter: brightness(1.08);
+    transform: scale(1.04);
   }
 `
 
-export const NewsletterSection = styled.section`
-  padding: 100px 48px;
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, transparent 100%);
+export const Promo = styled.section`
+  margin: 8px 36px 56px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #0D9488 0%, #7C3AED 60%, #E11D6B 100%);
+  padding: 46px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.5), transparent 65%);
+    right: 8%;
+    top: -120px;
+  }
 
   @media (max-width: 768px) {
-    padding: 60px 20px;
+    flex-direction: column;
+    text-align: center;
+    margin: 8px 16px 32px;
+    padding: 32px 24px;
   }
 `
 
-export const NewsletterContent = styled.div`
-  text-align: center;
-  max-width: 520px;
-  margin: 0 auto;
+export const PromoText = styled.div`
+  position: relative;
+  z-index: 2;
 `
 
-export const NewsletterTitle = styled.h2`
-  font-size: 36px;
+export const PromoFlag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FACC15;
+  color: #7A4F00;
+  font-size: 13px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1px;
-  color: #ffffff;
-  margin-bottom: 12px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+`
+
+export const PromoTitle = styled.h3`
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 
   @media (max-width: 768px) {
     font-size: 28px;
   }
 `
 
-export const NewsletterDesc = styled.p`
+export const PromoHighlight = styled.span`
+  color: #FACC15;
+`
+
+export const PromoDesc = styled.p`
   font-size: 16px;
-  line-height: 1.6;
-  color: #94a3b8;
-  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 8px;
+  font-weight: 500;
 `
 
-export const NewsletterForm = styled.form`
+export const PromoCta = styled.div`
+  position: relative;
+  z-index: 2;
   display: flex;
-  gap: 12px;
-  max-width: 440px;
-  margin: 0 auto;
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-  }
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 `
 
-export const NewsletterInput = styled.input`
-  flex: 1;
-  padding: 14px 20px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-
-  &::placeholder {
-    color: #475569;
-  }
-
-  &:focus {
-    border-color: #f59e0b;
-  }
+export const PromoCode = styled.div`
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 18px;
 `
 
-export const NewsletterBtn = styled.button`
-  padding: 14px 28px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
+export const PromoBtn = styled.button`
+  background: #fff;
+  color: #7C3AED;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 32px;
+  font-weight: 700;
+  font-size: 16px;
   cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.4);
+  transition: 0.2s;
 
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    transform: translateY(-2px);
   }
 `
 
 export const Footer = styled.footer`
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 64px 48px 0;
-
-  @media (max-width: 768px) {
-    padding: 48px 20px 0;
-  }
-`
-
-export const FooterContent = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
+  background: #16121F;
+  color: #fff;
+  padding: 44px 36px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 64px;
-  padding-bottom: 48px;
+  gap: 24px;
+  flex-wrap: wrap;
 
   @media (max-width: 768px) {
+    padding: 32px 20px;
     flex-direction: column;
-    gap: 40px;
+    text-align: center;
   }
 `
 
-export const FooterBrand = styled.div`
-  max-width: 240px;
-`
+export const FooterLogo = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.02em;
 
-export const FooterLogoText = styled.span`
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-left: 8px;
-`
-
-export const FooterDesc = styled.p`
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #64748b;
+  span {
+    color: #fff;
+  }
 `
 
 export const FooterLinks = styled.div`
   display: flex;
-  gap: 64px;
-
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 32px;
-  }
-`
-
-export const FooterCol = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 120px;
-
-  h4 {
-    font-size: 13px;
-    font-weight: 600;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
-  }
+  gap: 40px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.66);
+  font-weight: 600;
+  flex-wrap: wrap;
 
   a {
-    font-size: 14px;
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.66);
     text-decoration: none;
-    transition: color 0.2s;
 
     &:hover {
-      color: #ffffff;
+      color: #fff;
     }
   }
 `
 
-export const FooterBottom = styled.div`
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 24px 0;
-  text-align: center;
+export const Social = styled.div`
+  display: flex;
+  gap: 12px;
+`
 
-  p {
-    font-size: 13px;
-    color: #475569;
+export const SocialIcon = styled.span`
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
   }
 `
